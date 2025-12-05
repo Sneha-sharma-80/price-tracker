@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Quick Add Form -->
+  <div class="container py-3">
+    <div class="row">
+      <div class="col-md-8">
+        <form id="trackForm" class="d-flex gap-2">
+          <input type="url" id="product_url" class="form-control" placeholder="Product URL" required>
+          <input type="number" id="target_price" class="form-control" placeholder="Target Price" required>
+          <button type="submit" id="trackFormAddBtn" class="btn btn-accent"><i class="fa fa-plus"></i> Add</button>
+        </form>
+      </div>
+      <div class="col-md-4 text-end">
+        <button id="trackBtn" class="btn btn-outline-secondary"><i class="fa fa-eye"></i> Track Prices</button>
+      </div>
+    </div>
+    <div id="results" class="mt-3"></div>
+  </div>
+
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <!-- Left Panel -->
+      <div class="col-lg-7">
+        <div class="card p-4 card-custom">
+          <h3 class="accent">Product Price Tracker</h3>
+          <p class="text-muted">Add product URL + target price. Backend will fetch simulated prices (demo).</p>
+
+          <form id="addForm" class="row g-2">
+            <div class="col-md-7">
+              <label class="form-label">Product URL</label>
+              <input id="urlInput" class="form-control" placeholder="https://example.com/product/123" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Target Price (₹)</label>
+              <input id="targetInput" type="number" class="form-control" min="1" required>
+            </div>
+            <div class="col-md-2 d-grid align-self-end">
+              <button class="btn btn-accent" type="submit"><i class="fa fa-bolt"></i> Add & Track</button>
+            </div>
+          </form>
+
+          <div class="mt-3 d-flex gap-2 flex-wrap">
+            <button id="fetchAllBtn" class="btn btn-outline-secondary"><i class="fa fa-refresh"></i> Fetch Prices Now</button>
+            <a href="/api/export" class="btn btn-outline-success"><i class="fa fa-download"></i> Export CSV</a>
+            <button id="clearBtn" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Clear All (DB)</button>
+          </div>
+        </div>
+
+        <div class="card mt-4 p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Tracked Products <small id="count" class="text-muted">0</small></h5>
+          </div>
+          <div class="table-responsive mt-2">
+            <table class="table table-hover align-middle" id="productsTable">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Current</th>
+                  <th>Target</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="col-lg-5">
+        <div class="card p-3 card-custom">
+          <h5>Price History (Demo)</h5>
+          <canvas id="priceChart" height="220"></canvas>
+          <hr>
+          <div>
+            <h6 class="mb-1">How it works</h6>
+            <ol class="text-muted small">
+              <li>Add URL + target.</li>
+              <li>Click fetch — backend updates prices (demo random values).</li>
+              <li>If price ≤ target, alert will be triggered (email if configured).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script src="/static/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
